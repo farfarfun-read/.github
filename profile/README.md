@@ -14,7 +14,7 @@
 本组织围绕「自定义书源解析 + 跨端阅读体验」，提供**两条互补的产品形态**，共享同一套书源生态：
 
 1. **离线独立端（开箱即用）**：直接安装 Android 原生客户端 [funread-app](https://github.com/farfarfun-read/funread-app)，无需部署任何服务器，所有解析、本地电子书读取、朗读听书与 WebDAV 同步均在设备端完成。
-2. **自托管全栈（多端协同）**：部署 [funread-api](https://github.com/farfarfun-read/funread-api)（基于 [funread](https://github.com/farfarfun-read/funread) 核心库），桌面浏览器用 [funread-web](https://github.com/farfarfun-read/funread-web)，移动与桌面原生端用 [funread-client](https://github.com/farfarfun-read/funread-client)，采集解析、书架与阅读进度统一收敛在服务端。
+2. **自托管全栈（B/C 端分离 · 全端协同）**：部署 [funread-api](https://github.com/farfarfun-read/funread-api)（基于 [funread](https://github.com/farfarfun-read/funread) 核心库）；B 端采集源管理使用 [funread-web](https://github.com/farfarfun-read/funread-web)，C 端全平台阅读器（含 Web 浏览器、移动端与桌面端）统一由 [funread-client](https://github.com/farfarfun-read/funread-client) 承接，解析、书架与阅读进度全部收敛在服务端。
 
 ```mermaid
 flowchart LR
@@ -23,13 +23,13 @@ flowchart LR
   end
 
   subgraph Standalone["形态一：独立原生端（离线优先）"]
-    APP["funread-app<br/>Android 原生独立阅读器<br/>内嵌规则引擎 + 本地书 + Web 书架"]
+    APP["funread-app<br/>Android 原生独立阅读器<br/>内嵌规则引擎 + 本地书 + 局域网管理"]
   end
 
-  subgraph SelfHosted["形态二：自托管全栈（多端同步）"]
+  subgraph SelfHosted["形态二：自托管全栈（B/C 端分离）"]
     CORE["funread<br/>Python 核心领域库"] --> API["funread-api<br/>自托管 REST 服务 :18811"]
-    API --> WEB["funread-web<br/>Vue 3 阅读端 & 源管理台 :8811"]
-    API --> CLIENT["funread-client<br/>Flutter 全端薄客户端"]
+    API --> WEB["funread-web（B 端）<br/>Vue 3 书源采集与管理后台 :8811"]
+    API --> CLIENT["funread-client（C 端）<br/>Flutter 全端阅读器（含 Web / 移动 / 桌面）"]
   end
 
   CACHE -. "一键导入书源 / RSS" .-> APP
@@ -45,16 +45,16 @@ flowchart LR
 
 | 仓库 | 技术栈 | 定位 | 交付 |
 |------|--------|------|------|
-| [funread-app](https://github.com/farfarfun-read/funread-app) | ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?style=flat-square) | **Android 原生独立阅读器**（`com.farfarfun.funread`）。内置完整书源引擎（CSS / XPath / JSONPath / 正则 / Rhino JS）、多格式本地电子书（TXT / EPUB / PDF / MOBI / AZW3 / UMD）、RSS 订阅、替换净化、TTS / 听书、WebDAV 同步与内嵌局域网 Web 书架 | [![Release](https://img.shields.io/github/v/release/farfarfun-read/funread-app?style=flat-square)](https://github.com/farfarfun-read/funread-app/releases) |
+| [funread-app](https://github.com/farfarfun-read/funread-app) | ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?style=flat-square) | **Android 原生独立阅读器**（`com.farfarfun.funread`）。内置完整书源引擎（CSS / XPath / JSONPath / 正则 / Rhino JS）、多格式本地电子书（TXT / EPUB / PDF / MOBI / AZW3 / UMD）、RSS 订阅、替换净化、TTS / 听书、WebDAV 同步与内嵌局域网服务 | [![Release](https://img.shields.io/github/v/release/farfarfun-read/funread-app?style=flat-square)](https://github.com/farfarfun-read/funread-app/releases) |
 
-### 2. 自托管全栈服务与多端薄客户端
+### 2. 自托管全栈服务（B 端管理 + C 端全平台阅读）
 
 | 仓库 | 技术栈 | 定位 | 交付 |
 |------|--------|------|------|
 | [funread](https://github.com/farfarfun-read/funread) | ![Python](https://img.shields.io/badge/Python-Core_Lib-3776AB?style=flat-square) | **核心领域库**。提供书源与 RSS 规则解析引擎、阅读服务层、采集源数据模型、校验与批量处理能力，是 `funread-api` 与数据管线的共同底座 | [![PyPI](https://img.shields.io/pypi/v/funread?style=flat-square)](https://pypi.org/project/funread/) |
-| [funread-api](https://github.com/farfarfun-read/funread-api) | ![Python](https://img.shields.io/badge/Python-REST_API-3776AB?style=flat-square) | **自托管后端服务**（默认 `:18811`）。基于 `funread` 暴露统一 `/api/v1` 接口，收敛书源管理、搜索抓取、正文解析、书架与多设备阅读进度同步 | [![PyPI](https://img.shields.io/pypi/v/funread-api?style=flat-square)](https://pypi.org/project/funread-api/) |
-| [funread-web](https://github.com/farfarfun-read/funread-web) | ![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square) ![TS](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square) | **Web 阅读端与采集源管理台**（默认 `:8811`）。桌面浏览器主力形态，提供 `/web` 阅读界面与 `/admin` 采集源可视化管理，内置 `/api` 反代对接 `funread-api` | `funread-web` |
-| [funread-client](https://github.com/farfarfun-read/funread-client) | ![Flutter](https://img.shields.io/badge/Flutter-Multiplatform-02569B?style=flat-square) | **全端薄前端阅读客户端**（Android / iOS / Windows / macOS / Linux / Web）。对接 `funread-api` `/api/v1` 契约，与 `funread-web` 并行服务移动与桌面多端，业务逻辑全部留在服务端 | GitHub Releases |
+| [funread-api](https://github.com/farfarfun-read/funread-api) | ![Python](https://img.shields.io/badge/Python-REST_API-3776AB?style=flat-square) | **自托管后端服务**（默认 `:18811`）。基于 `funread` 暴露统一 `/api/v1` 接口，收敛采集源管理、搜索抓取、正文解析、书架与多设备阅读进度同步 | [![PyPI](https://img.shields.io/pypi/v/funread-api?style=flat-square)](https://pypi.org/project/funread-api/) |
+| [funread-web](https://github.com/farfarfun-read/funread-web) | ![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square) ![TS](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square) | **B 端书源采集与管理后台**（默认 `:8811`）。专注于书源 / 订阅源的采集、配置、校验、运维管理与 `/api` 反代，**不再提供 C 端 Web 阅读器** | `funread-web` |
+| [funread-client](https://github.com/farfarfun-read/funread-client) | ![Flutter](https://img.shields.io/badge/Flutter-Web_%7C_Mobile_%7C_Desktop-02569B?style=flat-square) | **C 端全平台阅读客户端**（Web / Android / iOS / Windows / macOS / Linux）。统一承接包括 **Web 浏览器阅读器**在内的全端阅读体验，对接 `funread-api` `/api/v1` 契约，业务逻辑收敛在服务端 | GitHub Releases |
 
 ### 3. 书源数据生产与快照分发
 
@@ -77,7 +77,7 @@ flowchart LR
 | 使用场景 | 推荐组合 |
 |----------|----------|
 | 只想在 Android 手机上看本地书 / 自定义书源 / 听书，不想折腾服务器 | **[funread-app](https://github.com/farfarfun-read/funread-app)**（按需导入 [funread-cache](https://github.com/farfarfun-read/funread-cache)） |
-| 有自己的 NAS / VPS，希望电脑浏览器与多设备同步书架、统一管理书源 | **[funread-api](https://github.com/farfarfun-read/funread-api)** + **[funread-web](https://github.com/farfarfun-read/funread-web)**（移动端可再配 **[funread-client](https://github.com/farfarfun-read/funread-client)**） |
+| 有自己的 NAS / VPS，需要集中管理书源并在 Web、手机、电脑多端同步阅读 | **[funread-api](https://github.com/farfarfun-read/funread-api)**（后端）+ **[funread-web](https://github.com/farfarfun-read/funread-web)**（B 端源管理）+ **[funread-client](https://github.com/farfarfun-read/funread-client)**（Web / 移动 / 桌面阅读器） |
 | 只需要用 Python 解析、校验或批量清洗书源 / RSS 规则 | **[funread](https://github.com/farfarfun-read/funread)** |
 | 参与跨仓库联调与二次开发 | **[funread-dev](https://github.com/farfarfun-read/funread-dev)** |
 
@@ -97,8 +97,8 @@ flowchart LR
 uv tool install funread-api
 funread-api server start
 
-# 2. 启动 Web 阅读端与源管理台（详见 funread-web README，默认监听 127.0.0.1:8811）
-# 3. 移动/桌面原生薄客户端可直接配置 funread-client 连接该服务地址
+# 2. 启动 B 端采集源管理后台 funread-web（默认监听 127.0.0.1:8811，仅用于源采集与运维管理）
+# 3. 使用 funread-client（Web 浏览器 / 移动端 / 桌面端）连接 funread-api 进行全端阅读
 ```
 
 ---
