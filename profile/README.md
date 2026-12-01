@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)"
-            srcset="https://farfarfun.com/brand/png/lockup-on-dark/funread-256.png">
-    <img src="https://farfarfun.com/brand/png/lockup/funread-256.png"
+            srcset="https://farfarfun.com/brand/png/lockup-on-dark/read-256.png">
+    <img src="https://farfarfun.com/brand/png/lockup/read-256.png"
          height="80" alt="farfarfun-read">
   </picture>
 </p>
