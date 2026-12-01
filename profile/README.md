@@ -45,13 +45,13 @@ flowchart LR
 
 | 仓库 | 技术栈 | 定位 | 交付 |
 |------|--------|------|------|
-| [funread-app](https://github.com/farfarfun-read/funread-app) | ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?style=flat-square) | **Android 原生独立阅读器**（`com.farfarfun.funread`）。内置完整书源引擎（CSS / XPath / JSONPath / 正则 / Rhino JS）、多格式本地电子书（TXT / EPUB / PDF / MOBI / AZW3 / UMD）、RSS 订阅、替换净化、TTS / 听书、WebDAV 同步与内嵌局域网服务 | [![Release](https://img.shields.io/github/v/release/farfarfun-read/funread-app?style=flat-square)](https://github.com/farfarfun-read/funread-app/releases) |
+| <img src="https://farfarfun.com/brand/png/icon/funread-64.png" alt="" width="28"> [funread-app](https://github.com/farfarfun-read/funread-app) | ![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?style=flat-square) | **Android 原生独立阅读器**（`com.farfarfun.funread`）。内置完整书源引擎（CSS / XPath / JSONPath / 正则 / Rhino JS）、多格式本地电子书（TXT / EPUB / PDF / MOBI / AZW3 / UMD）、RSS 订阅、替换净化、TTS / 听书、WebDAV 同步与内嵌局域网服务 | [![Release](https://img.shields.io/github/v/release/farfarfun-read/funread-app?style=flat-square)](https://github.com/farfarfun-read/funread-app/releases) |
 
 ### 2. 自托管全栈服务（B 端管理 + C 端全平台阅读）
 
 | 仓库 | 技术栈 | 定位 | 交付 |
 |------|--------|------|------|
-| [funread](https://github.com/farfarfun-read/funread) | ![Python](https://img.shields.io/badge/Python-Core_Lib-3776AB?style=flat-square) | **核心领域库**。提供书源与 RSS 规则解析引擎、阅读服务层、采集源数据模型、校验与批量处理能力，是 `funread-api` 与数据管线的共同底座 | [![PyPI](https://img.shields.io/pypi/v/funread?style=flat-square)](https://pypi.org/project/funread/) |
+| <img src="https://farfarfun.com/brand/png/icon/funread-64.png" alt="" width="28"> [funread](https://github.com/farfarfun-read/funread) | ![Python](https://img.shields.io/badge/Python-Core_Lib-3776AB?style=flat-square) | **核心领域库**。提供书源与 RSS 规则解析引擎、阅读服务层、采集源数据模型、校验与批量处理能力，是 `funread-api` 与数据管线的共同底座 | [![PyPI](https://img.shields.io/pypi/v/funread?style=flat-square)](https://pypi.org/project/funread/) |
 | [funread-api](https://github.com/farfarfun-read/funread-api) | ![Python](https://img.shields.io/badge/Python-REST_API-3776AB?style=flat-square) | **自托管后端服务**（默认 `:18811`）。基于 `funread` 暴露统一 `/api/v1` 接口，收敛采集源管理、搜索抓取、正文解析、书架与多设备阅读进度同步 | [![PyPI](https://img.shields.io/pypi/v/funread-api?style=flat-square)](https://pypi.org/project/funread-api/) |
 | [funread-web](https://github.com/farfarfun-read/funread-web) | ![Vue](https://img.shields.io/badge/Vue-3-42b883?style=flat-square) ![TS](https://img.shields.io/badge/TypeScript-3178c6?style=flat-square) | **B 端书源采集与管理后台**（默认 `:8811`）。专注于书源 / 订阅源的采集、配置、校验、运维管理与 `/api` 反代，**不再提供 C 端 Web 阅读器** | `funread-web` |
 | [funread-client](https://github.com/farfarfun-read/funread-client) | ![Flutter](https://img.shields.io/badge/Flutter-Web_%7C_Mobile_%7C_Desktop-02569B?style=flat-square) | **C 端全平台阅读客户端**（Web / Android / iOS / Windows / macOS / Linux）。统一承接包括 **Web 浏览器阅读器**在内的全端阅读体验，对接 `funread-api` `/api/v1` 契约，业务逻辑收敛在服务端 | GitHub Releases |
@@ -117,13 +117,13 @@ farfarfun 的新项目默认在主组织孵化，当某一方向的仓库数量�
 
 | 组织 | 产物 |
 |------|------|
-| [farfarfun](https://github.com/farfarfun) | 主组织：通用 Python / Rust 工具链、`packages` 统一包源与新项目孵化 |
-| [farfarfun-drive](https://github.com/farfarfun-drive) | 网盘与云存储：`fundrive` 统一接口框架、5 个独立网盘驱动与蓝奏云客户端 |
-| [farfarfun-utools](https://github.com/farfarfun-utools) | uTools 插件与启动器：15 款本地优先插件、Orbit 桌面启动器与 FunMobile 伴侣应用 |
-| [farfarfun-skill](https://github.com/farfarfun-skill) | 自研 AI Agent Skill 源头：项目治理、服务工程与多语言开发规范 |
-| [farfarfun-skills](https://github.com/farfarfun-skills) | Skill 聚合镜像：社区热门 Skill 与自研 Skill，每小时同步上游并镜像至 Gitee |
-| [farfarfun-action](https://github.com/farfarfun-action) | GitHub Actions 与开发者工具：跨平台镜像、fork 同步与 uTools 打包工具链 |
-| [farfarfun-game](https://github.com/farfarfun-game) | 游戏产品线：FunGame 多端客户端封装壳（iOS / Android / macOS / Linux） |
+| <img src="https://farfarfun.com/brand/png/icon/farfarfun-64.png" alt="" width="24"> [farfarfun](https://github.com/farfarfun) | 主组织：通用 Python / Rust 工具链、`packages` 统一包源与新项目孵化 |
+| <img src="https://farfarfun.com/brand/png/icon/drive-64.png" alt="" width="24"> [farfarfun-drive](https://github.com/farfarfun-drive) | 网盘与云存储：`fundrive` 统一接口框架、5 个独立网盘驱动与蓝奏云客户端 |
+| <img src="https://farfarfun.com/brand/png/icon/utools-64.png" alt="" width="24"> [farfarfun-utools](https://github.com/farfarfun-utools) | uTools 插件与启动器：15 款本地优先插件、Orbit 桌面启动器与 FunMobile 伴侣应用 |
+| <img src="https://farfarfun.com/brand/png/icon/skill-64.png" alt="" width="24"> [farfarfun-skill](https://github.com/farfarfun-skill) | 自研 AI Agent Skill 源头：项目治理、服务工程与多语言开发规范 |
+| <img src="https://farfarfun.com/brand/png/icon/skills-64.png" alt="" width="24"> [farfarfun-skills](https://github.com/farfarfun-skills) | Skill 聚合镜像：社区热门 Skill 与自研 Skill，每小时同步上游并镜像至 Gitee |
+| <img src="https://farfarfun.com/brand/png/icon/action-64.png" alt="" width="24"> [farfarfun-action](https://github.com/farfarfun-action) | GitHub Actions 与开发者工具：跨平台镜像、fork 同步与 uTools 打包工具链 |
+| <img src="https://farfarfun.com/brand/png/icon/game-64.png" alt="" width="24"> [farfarfun-game](https://github.com/farfarfun-game) | 游戏产品线：FunGame 多端客户端封装壳（iOS / Android / macOS / Linux） |
 
 ## 📞 联系
 
