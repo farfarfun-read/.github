@@ -68,7 +68,7 @@ flowchart LR
 | 仓库 | 定位 |
 |------|------|
 | [funread-dev](https://github.com/farfarfun-read/funread-dev) | **联合开发与治理总仓**。通过 Git 子模块锁定各子仓库版本，集中存放跨仓库架构文档、本地联调脚本与工程规范 |
-| [.github](https://github.com/farfarfun-read/.github) | 组织主页与公共配置仓库 |
+| [.github](https://github.com/farfarfun-read/.github) | 本组织主页（`profile/README.md`）与公共配置 |
 
 ---
 
@@ -113,16 +113,17 @@ funread-api server start
 
 ## 🗂️ 其他 farfarfun 组织
 
-farfarfun 的新项目默认在主组织孵化，当某一方向的仓库数量与功能完整度达到一定规模后，即毕业并独立为子组织；规划阶段已确定为独立产品线的，则直接建立子组织。
+farfarfun 的新项目默认在主组织孵化，当某一方向的仓库数量与功能完整度达到一定规模后，即毕业并独立为子组织；规划阶段已确定为独立产品线或基础设施的，则直接建立子组织。
 
 | 组织 | 产物 |
 |------|------|
-| [farfarfun](https://github.com/farfarfun) | 主组织：通用 Python 工具链，含 `far*` 基础库与 `fun*` 领域库 |
-| [farfarfun-drive](https://github.com/farfarfun-drive) | 网盘与云存储：统一接口框架 `fundrive` 与各网盘驱动 |
-| [farfarfun-utools](https://github.com/farfarfun-utools) | uTools 插件：覆盖 AI 对话、文档、密钥、时间、媒体与开发者工具 |
-| [farfarfun-skill](https://github.com/farfarfun-skill) | 自研 AI Agent Skill，覆盖项目治理、服务规范与开发规范 |
-| [farfarfun-skills](https://github.com/farfarfun-skills) | Skill 聚合镜像，每小时与上游同步并镜像至 Gitee |
-| [farfarfun-game](https://github.com/farfarfun-game) | 游戏：FunGame 的 Web 游戏与多端客户端 |
+| [farfarfun](https://github.com/farfarfun) | 主组织：通用 Python / Rust 工具链、`packages` 统一包源与新项目孵化 |
+| [farfarfun-drive](https://github.com/farfarfun-drive) | 网盘与云存储：`fundrive` 统一接口框架、5 个独立网盘驱动与蓝奏云客户端 |
+| [farfarfun-utools](https://github.com/farfarfun-utools) | uTools 插件与启动器：15 款本地优先插件、Orbit 桌面启动器与 FunMobile 伴侣应用 |
+| [farfarfun-skill](https://github.com/farfarfun-skill) | 自研 AI Agent Skill 源头：项目治理、服务工程与多语言开发规范 |
+| [farfarfun-skills](https://github.com/farfarfun-skills) | Skill 聚合镜像：社区热门 Skill 与自研 Skill，每小时同步上游并镜像至 Gitee |
+| [farfarfun-action](https://github.com/farfarfun-action) | GitHub Actions 与开发者工具：跨平台镜像、fork 同步与 uTools 打包工具链 |
+| [farfarfun-game](https://github.com/farfarfun-game) | 游戏产品线：FunGame 多端客户端封装壳（iOS / Android / macOS / Linux） |
 
 ## 📞 联系
 
